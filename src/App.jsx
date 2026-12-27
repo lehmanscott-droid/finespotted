@@ -29,6 +29,8 @@ export default function App() {
   const [gateOpen, setGateOpen] = useState(false)
 
   const canBuy = countdown.done || unlocked
+  // Once this drop is live, the waitlist starts collecting for the next one.
+  const nextDropNumber = String(Number(DROP.number) + 1).padStart(3, '0')
 
   function unlock() {
     writeStore('sessionStorage', 'fs-early', '1')
@@ -55,7 +57,7 @@ export default function App() {
         <Policies />
       </main>
       <Footer />
-      {!countdown.done && <WaitlistPopup />}
+      <WaitlistPopup nextDrop={countdown.done ? nextDropNumber : null} />
       {gateOpen && <EarlyAccess onUnlock={unlock} onClose={() => setGateOpen(false)} />}
     </>
   )

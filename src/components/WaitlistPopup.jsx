@@ -12,9 +12,12 @@ import { readStore, writeStore } from '../storage.js'
  * On phones the pill would sit on top of whatever text is scrolling past, so
  * it slides out of view while the visitor scrolls and comes back a moment
  * after they stop. It stays put while the sign-up form is open.
+ *
+ * `nextDrop` is the upcoming drop's number once the current drop is live, or
+ * null while the countdown runs. It only changes the pill's wording.
  */
 const SETTLE_MS = 1000
-export default function WaitlistPopup() {
+export default function WaitlistPopup({ nextDrop }) {
   const [hidden, setHidden] = useState(() => readStore('localStorage', 'fs-waitlist') === 'done')
   const [open, setOpen] = useState(false)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -74,8 +77,8 @@ export default function WaitlistPopup() {
     >
       <div className="rounded-xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
         <div className="flex items-center gap-4 py-3 pl-5 pr-3">
-          <button type="button" onClick={() => setOpen((o) => !o)} className="text-[15px] font-semibold" aria-expanded={open}>
-            be in the know first
+          <button type="button" onClick={() => setOpen((o) => !o)} className="text-left text-[15px] font-semibold" aria-expanded={open}>
+            {nextDrop ? `Drop ${nextDrop} is coming. Get on the list.` : 'be in the know first'}
           </button>
           <button type="button" onClick={dismiss} aria-label="Dismiss" className="p-1 text-ink/60 hover:text-ink">
             <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

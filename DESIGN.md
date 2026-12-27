@@ -252,7 +252,8 @@ colour, no flashing, no pulsing.
 
 ### Waitlist Pill
 A white, 12px-rounded pill with the pill-lift shadow reading "be in the know
-first" with a dismiss ×. It opens downward into a small form (copy, email
+first" (or "Drop 002 is coming. Get on the list." once a drop is live) with a
+dismiss ×. It opens downward into a small form (copy, email
 field, primary button). On phones it sits just under the header and fades out
 while the visitor scrolls; from 640px it sits in the bottom-left corner.
 

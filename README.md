@@ -33,6 +33,8 @@ npm run preview   # preview the build
   unlocks buying for that browser tab. It's a hype gate, not security — the
   code is visible in the page source.
 - **After the drop date:** Buy links to the Stripe checkout for that piece.
+  The pill stays up and collects emails for the next drop number
+  (`DROP.number` + 1).
 - **Sold out:** set `soldOut: true` on the product and redeploy.
 
 ### Stripe setup (per product)
